@@ -7,7 +7,7 @@ export default function Reports() {
   const { orders, expenses } = useApp();
   const [dateRange, setDateRange] = useState("today");
 
-  const now = new Date();
+  const [now] = useState(() => new Date());
   const today = now.toISOString().split("T")[0];
 
   const getFilteredOrders = () => {
