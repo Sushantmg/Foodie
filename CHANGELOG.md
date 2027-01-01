@@ -5,7 +5,7 @@ All notable changes to FoodiePOS are documented here.
 ## [Unreleased]
 
 ### Fixed
-- **Render-time clock reads** - Order, table, and KDS timers no longer call `Date.now()` during render, and no longer set state synchronously inside effects (removes unstable values and cascading renders)
+- **Render-time clock reads** - Order, table, and KDS timers no longer call `Date.now()` during render, and no longer set state synchronously inside effects (removes unstable values and cascading renders); live clock, dashboard, reports, and staff schedule now snapshot the current date instead of constructing `Date` during render (clears all remaining oxlint purity warnings)
 - **POS table guard** - The occupied-table effect now declares all dependencies, removing a stale-closure risk during checkout setup
 - **KDS auto-refresh** - The Auto-Refresh toggle now actually controls the average-wait refresh instead of being cosmetic
 - **Backup restore** - Restoring an invalid or future-schema backup now shows an error instead of silently doing nothing; imports are validated before any data is written
