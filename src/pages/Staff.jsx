@@ -85,7 +85,8 @@ export default function Staff() {
     });
   };
 
-  const today = DAYS[new Date().getDay() - 1] || "Mon";
+  const [todayIndex] = useState(() => new Date().getDay());
+  const today = DAYS[todayIndex - 1] || "Mon";
   const todayStaff = users.filter((u) => schedule[u.id]?.[today] && schedule[u.id][today] !== "off");
   const filteredUsers = users.filter((u) => u.name.toLowerCase().includes(search.toLowerCase()));
 
