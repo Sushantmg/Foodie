@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useApp } from "../context/useApp";
 import { formatCurrency, getGreeting, getToday } from "../utils/helpers";
 import "./Dashboard.css";
@@ -5,6 +6,7 @@ import "./Dashboard.css";
 export default function Dashboard() {
   const { orders, menu, customers, settings, currentUser, expenses } = useApp();
 
+  const [now] = useState(() => new Date());
   const today = getToday();
   const todayOrders = orders.filter((o) => o.createdAt?.startsWith(today));
   const saleableToday = todayOrders.filter((o) => o.status !== "refunded" && o.status !== "voided");
@@ -63,7 +65,7 @@ export default function Dashboard() {
           <h2>{getGreeting()}, {currentUser?.name}!</h2>
           <p>Here's your restaurant overview for today</p>
         </div>
-        <div className="dash-date">{new Date().toLocaleDateString("en-US", { weekday: "long", year: "numeric", month: "long", day: "numeric" })}</div>
+        <div className="dash-date">{now.toLocaleDateString("en-US", { weekday: "long", year: "numeric", month: "long", day: "numeric" })}</div>
       </div>
 
       <div className="daily-summary">
