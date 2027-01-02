@@ -358,12 +358,14 @@
 | **📋 Orders** | ✅ | ✅ | ✅ |
 | **🪑 Tables** | ✅ | ✅ | ✅ |
 | **💬 Chatbot** | ✅ | ✅ | ✅ |
+| **👨‍🍳 Kitchen Display** | ✅ | ✅ | ✅ |
 | **📊 Dashboard** | ✅ | ✅ | ❌ |
 | **📈 Reports** | ✅ | ✅ | ❌ |
 | **📝 Menu Management** | ✅ | ✅ | ❌ |
 | **📦 Inventory** | ✅ | ✅ | ❌ |
 | **👥 Staff Management** | ✅ | ✅ | ❌ |
 | **💎 Customers** | ✅ | ✅ | ❌ |
+| **🧾 Expenses** | ✅ | ✅ | ❌ |
 | **⚙️ Settings** | ✅ | ❌ | ❌ |
 
 ### Action-Level Permissions
@@ -396,6 +398,9 @@
 | **Customers** | | | |
 | View customers | ✅ | ✅ | ❌ |
 | Add / Edit / Delete | ✅ | ✅ | ❌ |
+| **Expenses** | | | |
+| View expenses | ✅ | ✅ | ❌ |
+| Add / Delete expenses | ✅ | ✅ | ❌ |
 | **Settings** | | | |
 | View & Edit settings | ✅ | ❌ | ❌ |
 
@@ -491,7 +496,7 @@
 ## 🚀 Features Overview
 
 ### 🛒 POS Terminal
-- **24 menu items** across 4 categories with real-time search & filter
+- **33 menu items** across 6 categories with real-time search & filter
 - **Cart management** — add, remove, quantity controls with smooth animations
 - **Item modifiers** — Extra Cheese, Spicy, Gluten-Free, No Onions, Extra Sauce
 - **Order types** — Dine-In (20-table selection), Takeaway, Delivery
@@ -513,6 +518,13 @@
 - Cancel orders with table auto-release
 - View order details (items, total, time, staff, payment method)
 - Visual order cards with status color coding
+
+### 👨‍🍳 Kitchen Display (KDS)
+- Dedicated preparing / ready columns for active kitchen orders
+- Live order timers with warning and critical thresholds
+- RUSH priority toggle and sorting
+- Sound notifications when orders are marked ready
+- Auto-refresh toggle and average wait time
 
 ### 🪑 Table Management
 - Visual table layout (20 tables) with interactive cards
@@ -538,15 +550,21 @@
 - **Hourly sales** distribution chart
 - **CSV Export** for all reports
 
+### 🧾 Expense Tracking
+- Log operational expenses with category, description, amount, and date
+- Search and filter by category
+- Today / week / month / all-time totals
+- Expenses feed into net profit on the Dashboard and Reports
+
 ### 📝 Menu Management
 - **Add / Edit / Delete** menu items with full form
 - Set prices, costs, stock levels, prep time
 - Toggle item availability (Active/Inactive)
-- Category filtering across Appetizers, Main Course, Desserts, Beverages
+- Category filtering across Appetizers, Main Course, Meat, Dairy, Desserts, Beverages
 - **Emoji icon picker** for visual item representation
 
 ### 📦 Inventory Management
-- Track stock levels across all 24 items
+- Track stock levels across all 33 items
 - **Low stock** & **out-of-stock** visual alerts
 - **Custom restock amounts** — type any quantity and press Enter
 - **Bulk restock** — one-click restock all low stock items by 50 units
@@ -652,36 +670,47 @@ npm run preview
 
 ```
 Foodie/
+├── .github/workflows/ci.yml       # Lint, test, build on push/PR
+├── .oxlintrc.json                 # Oxlint configuration
+├── public/                        # Static icons
 ├── src/
 │   ├── components/
 │   │   └── shared/
 │   │       ├── Sidebar.jsx / Sidebar.css      # Navigation sidebar with role-based menu
 │   │       ├── TopBar.jsx / TopBar.css        # Top bar with user info & theme toggle
 │   │       ├── Modal.jsx / Modal.css          # Reusable modal component
-│   │       └── Notification.jsx / .css        # Toast notification system
+│   │       └── Notification.jsx / Notification.css  # Toast notification system
 │   ├── context/
-│   │   └── AppContext.jsx                     # Global state (reducer + actions)
+│   │   ├── AppContext.jsx                     # Provider + reducer state/actions
+│   │   ├── context.js                         # Context object
+│   │   └── useApp.js                          # useApp hook
 │   ├── data/
-│   │   ├── menuData.js                        # 24 menu items, categories, modifiers
+│   │   ├── menuData.js                        # 33 menu items, 6 categories, modifiers
 │   │   ├── users.js                           # Default accounts & role definitions
 │   │   ├── customers.js                       # Sample customers & loyalty tiers
+│   │   ├── expenses.js                        # Expense categories & seed data
 │   │   └── settings.js                        # Default restaurant configuration
 │   ├── pages/
 │   │   ├── Login.jsx / Login.css              # Auth page with demo accounts
 │   │   ├── POS.jsx / POS.css                  # Main ordering terminal
 │   │   ├── Orders.jsx / Orders.css            # Order management & tracking
+│   │   ├── KDS.jsx / KDS.css                  # Kitchen display system
 │   │   ├── Tables.jsx / Tables.css            # Visual table layout
 │   │   ├── Dashboard.jsx / Dashboard.css      # Analytics dashboard
 │   │   ├── Reports.jsx / Reports.css          # Detailed reports & CSV export
-│   │   ├── MenuMgmt.jsx / MenuMgmt.css       # Menu item CRUD
+│   │   ├── MenuMgmt.jsx / MenuMgmt.css        # Menu item CRUD
 │   │   ├── Inventory.jsx / Inventory.css      # Stock tracking
 │   │   ├── Staff.jsx / Staff.css              # Employee management
 │   │   ├── Customers.jsx / Customers.css      # Customer & loyalty management
+│   │   ├── Expenses.jsx / Expenses.css        # Expense tracking
 │   │   ├── Chatbot.jsx / Chatbot.css          # AI chatbot assistant
 │   │   └── Settings.jsx / Settings.css        # Restaurant configuration
 │   ├── utils/
-│   │   └── helpers.js                         # Utility functions
-│   ├── App.jsx / App.css                      # Root component & layout
+│   │   ├── helpers.js (+ helpers.test.js)     # Utility functions and tests
+│   │   ├── security.js (+ security.test.js)   # Hashing, lockout and session helpers
+│   │   ├── sounds.js                          # Notification sounds
+│   │   └── version.js                         # App version from package.json
+│   ├── App.jsx / App.css (+ App.test.jsx)     # Root component, layout and tests
 │   ├── index.css                              # Global styles
 │   └── main.jsx                               # Entry point
 ├── index.html
@@ -743,7 +772,7 @@ This project is open source under the [MIT License](LICENSE).
 
 ## 📊 Stats
 
-- **24** menu items across 4 categories
+- **33** menu items across 6 categories
 - **3** user roles with different permissions
 - **20** tables for dine-in management
 - **5** item modifiers for customization
